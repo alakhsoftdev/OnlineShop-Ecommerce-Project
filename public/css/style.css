@@ -1,0 +1,133 @@
+@charset "UTF-8";
+
+
+body
+{
+    background:linear-gradient(to bottom,#e0f2fe,#f8fafc);
+}
+
+.admin_text,.forget
+{
+    background:linear-gradient(to top,darkred,red);
+    background-clip: text;
+    color:transparent;
+    padding:5px;
+}
+
+.card-head
+{
+    border-bottom: 3px solid;
+    border-image:linear-gradient(to right,darkred,red) 1;
+    padding:5px;
+}
+
+.login_btn,.logout_btn,.back_btn,.delete_btn
+{
+    background:linear-gradient(to top,darkred,red);
+    color:white;
+}
+
+.login_btn:hover,.logout_btn:hover,.back_btn:hover,#sub_btn:hover,.delete_btn:hover
+{
+    color:lightgrey;
+}
+
+.forget:hover
+{
+    text-decoration: underline !important;
+}
+
+/*custom css for admin panel  */
+
+#sidebar,#navbar,#footer,#sub_btn
+{
+    background: #2c3e50;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to top, #3498db, #2c3e50);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to top, #3498db, #2c3e50); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    color:whitesmoke;
+}
+
+#navbar ul li a,#footer_text 
+{
+    color:whitesmoke;
+}
+
+#navigation li a
+{
+    color:lightgrey;
+}
+
+.skip-links
+{
+    display: none;
+}
+
+.sidebar-brand
+{
+    border-bottom:1px solid lightgrey;
+}
+
+.brand-link
+{
+    padding:0px !important;
+    margin:0px !important;
+}
+
+.user-header
+{
+    background: #2c3e50;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to top, #3498db, #2c3e50);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to top, #3498db, #2c3e50); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    color:whitesmoke;
+}
+
+.dropzone .dz-filename span
+{
+    color:black;
+    font-size: 15px;
+    border:15px;
+}
+.dropzone .dz-preview .dz-progress
+{
+    display: none  !important;
+}
+
+.dropzone .dz-preview .dz-remove
+{
+    text-decoration: none  !important;
+    border-radius: 20px 20px 20px 20px;
+    border: 1px solid darkred;
+    margin-top:10px;
+    padding:10px;
+    color:darkred;
+}
+
+.dropzone .dz-preview .dz-remove:hover
+{
+    background:darkred;
+    color:white;
+}
+#file_upload
+{
+    background-color: lightgoldenrodyellow;
+    border:2px dashed blue;
+}
+
+#edit
+{
+    cursor: pointer;
+}
+
+.vendor-carousel .bg-light{
+    height:120px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.vendor-carousel img{
+    width:auto !important;
+    max-width:100%;
+    max-height:80px;
+    object-fit:contain;
+}

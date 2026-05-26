@@ -1,0 +1,33 @@
+.rating{
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: start;
+    gap: 8px;
+}
+
+.rating input{
+    display: none;
+}
+
+.rating label{
+    border: 1px solid #ffc107;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #ffc107;
+    transition: 0.3s;
+    font-size: 18px;
+}
+
+/* Hover */
+.rating label:hover,
+.rating label:hover ~ label{
+    background: #ffc107;
+    color: #fff;
+}
+
+/* Selected */
+.rating input:checked ~ label{
+    background: #ffc107;
+    color: #fff;
+}
