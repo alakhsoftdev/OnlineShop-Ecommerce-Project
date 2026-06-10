@@ -26,13 +26,14 @@ class AuthController extends Controller
             if(Auth::guard('admin')->user()->role ==='admin')
             {
                 $request->session()->regenerate();
+
                 return redirect()->route('admin.dashboard.page');
             }
 
+            Auth::guard('admin')->logout();
+
             return back()->with('error','Access Denied');
         }    
-
-        Auth::guard('admin')->logout();
 
         return back()->with('error','Email/Password is invalid please retry')->withInput();
     }    

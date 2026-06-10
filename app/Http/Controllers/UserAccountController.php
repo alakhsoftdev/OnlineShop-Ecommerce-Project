@@ -42,7 +42,7 @@ class UserAccountController extends Controller
 
             Auth::logout();
 
-            return $request->session()->flash('error', 'email/password is incorrect.');    
+            return back()->with('error', 'email/password is incorrect.');    
         }
 
         return back()->with('error','email or password is incorrect')->withInput();

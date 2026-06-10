@@ -2,7 +2,7 @@
 <div class="row bg-secondary py-1">
 <div class="col-9 col-lg-12 text-end">
 <div class="dropdown">
-    @if(Auth::check() && Auth::user()->role == "customer")
+    @if(Auth::check() && Auth::user()->role === "customer")
         <a class="btn btn-light btn-sm dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             <i class="fa fa-user"></i>&nbsp; {{ Auth::user()->name }}
         </a>

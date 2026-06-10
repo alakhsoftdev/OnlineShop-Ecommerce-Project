@@ -26,24 +26,24 @@ use Illuminate\Support\Facades\Route;
 
 //Begin:: Admin Authentication Routes
 
-Route::prefix('admin')->middleware(['admin'])->group(function(){
+Route::prefix('admin')->middleware('admin')->group(function(){
 Route::get('login',[AuthController::class,'Admin_LoginPage'])->name('admin.login.page')->middleware('admin');
 
 Route::post('login-success',[AuthController::class,'Login'])->name('admin.login')->middleware('admin');
 
 });
 
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 
-Route::get('dashboard',[AuthController::class,'DashboardPage'])->name('admin.dashboard.page')->middleware('admin_page');
+Route::get('dashboard',[AuthController::class,'DashboardPage'])->name('admin.dashboard.page');
 
-Route::post('logout',[AuthController::class,'LogoutPage'])->name('admin.logout')->middleware('admin_page');
+Route::post('logout',[AuthController::class,'LogoutPage'])->name('admin.logout');
 });
 
 // End:: Admin Authentication Routes
 
 //Begin:: Admin Categories Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::delete('category/delete',[CategoryController::class,'delete'])->name('category.delete');
 Route::get('category/search',[CategoryController::class,'search'])->name('search.category');
 Route::resource('category',CategoryController::class);
@@ -51,7 +51,7 @@ Route::resource('category',CategoryController::class);
 // End:: Admin Categories Routes
 
 // Begin:: Admin Sub-Categories Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::get('subcategory/data',[ProductController::class,'Get_Sub_Category'])->name('get.sub_category.data');
 Route::get('subcategory/search',[SubCategoryController::class,'search'])->name('index.search');
 Route::delete('subcategory/delete',[SubCategoryController::class,'delete'])->name('delete.subcategory');
@@ -61,7 +61,7 @@ Route::resource('subcategory',SubCategoryController::class);
 
 
 //Begin::Admin Brand Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::delete('brand/delete',[BrandController::class,'Delete'])->name('delete.brand');
 Route::get('brand/search',[BrandController::class,'Search'])->name('search.brand');
 Route::resource('brand',BrandController::class);
@@ -70,7 +70,7 @@ Route::resource('brand',BrandController::class);
 //End::Admin Brand Routes
 
 //Begin:Admin Product Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::get('product/search',[ProductController::class,'Search'])->name('search.product');
 Route::delete('product/image/delete',[ProductController::class,'DeleteImage'])->name('product.image.delete');
 Route::delete('product/delete',[ProductController::class,'Delete'])->name('delete.product');
@@ -83,7 +83,7 @@ Route::resource('product',ProductController::class);
 
 
 //Begin: Admin Coupon_Code Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::get('discount/search',[DiscountController::class, 'Search'])->name('discount.search');
 Route::delete('discount/delete',[DiscountController::class,'Delete'])->name('discount.delete');
 Route::resource('discount',DiscountController::class);
@@ -91,7 +91,7 @@ Route::resource('discount',DiscountController::class);
 //End: Admin Coupon_code Routes
 
 //Begin:Admin Order Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::get('order/search',[OrderController::class, 'Search'])->name('order.search');
 
 Route::get('order',[OrderController::class,'AllOrder'])->name('all.order.page');
@@ -105,7 +105,7 @@ Route::post('send-email/{id}',[OrderController::class, 'SendInvoice'])->name('se
 //End::Admin Order Routes
 
 //Begin::Admin User Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::delete('user/delete',[UserController::class,'Delete'])->name('delete.user');
 Route::get('user/search',[UserController::class,'Search'])->name('user.search');
 Route::Resource('/user',UserController::class);
@@ -114,7 +114,7 @@ Route::Resource('/user',UserController::class);
 //End::Admin User Routes
 
 //Begin:: Admin Product Rating Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::get('rating',[RatingController::class, 'index'])->name('rating.index');
 Route::post('rating/approved',[RatingController::class, 'ApproveRating'])->name('rating.approve');
 Route::get('rating/search',[RatingController::class, 'Search'])->name('rating.search');
@@ -122,7 +122,7 @@ Route::get('rating/search',[RatingController::class, 'Search'])->name('rating.se
 //End:: Admin Product Rating Routes
 
 //Begin:: Admin Static Page Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::get('page/search',[StaticPageController::class,'Search'])->name('static.page.search');
 Route::delete('page/delete',[StaticPageController::class, 'Delete'])->name('page.delete');
 Route::resource('page',StaticPageController::class); 
@@ -130,7 +130,7 @@ Route::resource('page',StaticPageController::class);
 //End :: Admin Static Page Routes
 
 //Begin::Admin Change Password Routes
-Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::prefix('admin')->middleware('admin_page')->group(function(){
 Route::get('change-password',[ChangePasswordController::class,'AdminChangePassword'])->name('admin.change.password.page');
 
 Route::post('change-password/success',[ChangePasswordController::class,'ChangePassword'])->name('admin.change.password');
