@@ -1,7 +1,9 @@
 <?php
 
-use App\Http\Middleware\AdminUser;
-use App\Http\Middleware\ValidUser;
+use App\Http\Middleware\Admin;
+use App\Http\Middleware\AdminPage;
+use App\Http\Middleware\User;
+use App\Http\Middleware\UserPage;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,8 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            "admin"=>AdminUser::class,
-            "user"=>ValidUser::class,
+            "admin"=>Admin::class,
+            "admin_page"=>AdminPage::class,
+            "user_login"=>User::class,
+            "user"=>UserPage::class
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

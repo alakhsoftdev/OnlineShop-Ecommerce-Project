@@ -33,18 +33,19 @@ class UserAccountController extends Controller
 
         if(Auth::attempt($credentials))
         {
-            $request->session()->regenerate();
-
-            if(Auth::user()->role == 'customer')
+            if(Auth::user()->role === 'customer')
             {
+                $request->session()->regenerate();
+
                 return redirect()->intended('/');
             }   
 
             Auth::logout();
+
+            return $request->session()->flash('error', 'email/password is incorrect.');    
         }
-        session()->flash('login_failed', 'User email or password is incorrect.');
-        
-        return redirect()->back()->withInput();
+
+        return back()->with('error','email or password is incorrect')->withInput();
     }
 
     public function RegisterUser(UserAccountRequest $request)

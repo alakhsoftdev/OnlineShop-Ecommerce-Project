@@ -24,22 +24,26 @@ use Illuminate\Support\Facades\Route;
 
 //Begin:: Admin Panel Dashboard
 
-// Begin:: Admin Authentication Routes
-Route::prefix('admin')->controller(AuthController::class)->group(function(){
-Route::get('/login','Admin_LoginPage')->name('admin.login.page');
-Route::post('/login-process','Login')->name('admin.login');
+//Begin:: Admin Authentication Routes
 
-Route::middleware(['admin'])->group(function()
-{
-Route::get('/dashboard','DashboardPage')->name('admin.dashboard.page');
+Route::prefix('admin')->middleware(['admin'])->group(function(){
+Route::get('login',[AuthController::class,'Admin_LoginPage'])->name('admin.login.page')->middleware('admin');
 
-Route::post('/logout','LogoutPage')->name('admin.logout');
+Route::post('login-success',[AuthController::class,'Login'])->name('admin.login')->middleware('admin');
+
 });
+
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+
+Route::get('dashboard',[AuthController::class,'DashboardPage'])->name('admin.dashboard.page')->middleware('admin_page');
+
+Route::post('logout',[AuthController::class,'LogoutPage'])->name('admin.logout')->middleware('admin_page');
 });
+
 // End:: Admin Authentication Routes
 
-// Begin:: Admin Categories Routes
-Route::prefix('admin')->middleware(['admin'])->group(function(){
+//Begin:: Admin Categories Routes
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
 Route::delete('category/delete',[CategoryController::class,'delete'])->name('category.delete');
 Route::get('category/search',[CategoryController::class,'search'])->name('search.category');
 Route::resource('category',CategoryController::class);
@@ -47,26 +51,26 @@ Route::resource('category',CategoryController::class);
 // End:: Admin Categories Routes
 
 // Begin:: Admin Sub-Categories Routes
-Route::prefix('admin')->middleware(['admin'])->group(function(){
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
 Route::get('subcategory/data',[ProductController::class,'Get_Sub_Category'])->name('get.sub_category.data');
-Route::get('/subcategory/search',[SubCategoryController::class,'search'])->name('index.search');
-Route::delete('/subcategory/delete',[SubCategoryController::class,'delete'])->name('delete.subcategory');
+Route::get('subcategory/search',[SubCategoryController::class,'search'])->name('index.search');
+Route::delete('subcategory/delete',[SubCategoryController::class,'delete'])->name('delete.subcategory');
 Route::resource('subcategory',SubCategoryController::class);
 });
 // End:: Admin Sub-Categories Routes 
 
 
 //Begin::Admin Brand Routes
-Route::prefix('admin')->middleware(['admin'])->group(function(){
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
 Route::delete('brand/delete',[BrandController::class,'Delete'])->name('delete.brand');
-Route::get('/brand/search',[BrandController::class,'Search'])->name('search.brand');
+Route::get('brand/search',[BrandController::class,'Search'])->name('search.brand');
 Route::resource('brand',BrandController::class);
 });
 
 //End::Admin Brand Routes
 
 //Begin:Admin Product Routes
-Route::prefix('admin')->middleware(['admin'])->group(function(){
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
 Route::get('product/search',[ProductController::class,'Search'])->name('search.product');
 Route::delete('product/image/delete',[ProductController::class,'DeleteImage'])->name('product.image.delete');
 Route::delete('product/delete',[ProductController::class,'Delete'])->name('delete.product');
@@ -79,38 +83,38 @@ Route::resource('product',ProductController::class);
 
 
 //Begin: Admin Coupon_Code Routes
-Route::prefix('admin')->middleware('admin')->group(function(){
-Route::get('/discount/search',[DiscountController::class, 'Search'])->name('discount.search');
-Route::delete('/discount/delete',[DiscountController::class,'Delete'])->name('discount.delete');
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::get('discount/search',[DiscountController::class, 'Search'])->name('discount.search');
+Route::delete('discount/delete',[DiscountController::class,'Delete'])->name('discount.delete');
 Route::resource('discount',DiscountController::class);
 });
 //End: Admin Coupon_code Routes
 
 //Begin:Admin Order Routes
-Route::prefix('admin')->middleware('admin')->group(function(){
-Route::get('/order/search',[OrderController::class, 'Search'])->name('order.search');
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::get('order/search',[OrderController::class, 'Search'])->name('order.search');
 
-Route::get('/order',[OrderController::class,'AllOrder'])->name('all.order.page');
+Route::get('order',[OrderController::class,'AllOrder'])->name('all.order.page');
 
-Route::get('/order/{order}',[OrderController::class,'OrderDetail'])->name('admin.order.detail');
+Route::get('order/{order}',[OrderController::class,'OrderDetail'])->name('admin.order.detail');
 
-Route::post('/order/{order}',[OrderController::class,'OrderStatus'])->name('admin.order.status');
+Route::post('order/{order}',[OrderController::class,'OrderStatus'])->name('admin.order.status');
 
-Route::post('/send-email/{id}',[OrderController::class, 'SendInvoice'])->name('send.email');
+Route::post('send-email/{id}',[OrderController::class, 'SendInvoice'])->name('send.email');
 });
 //End::Admin Order Routes
 
 //Begin::Admin User Routes
-Route::prefix('admin')->middleware('admin')->group(function(){
-Route::delete('/user/delete',[UserController::class,'Delete'])->name('delete.user');
-Route::get('/user/search',[UserController::class,'Search'])->name('user.search');
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
+Route::delete('user/delete',[UserController::class,'Delete'])->name('delete.user');
+Route::get('user/search',[UserController::class,'Search'])->name('user.search');
 Route::Resource('/user',UserController::class);
 });
 
 //End::Admin User Routes
 
 //Begin:: Admin Product Rating Routes
-Route::prefix('admin')->middleware('admin')->group(function(){
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
 Route::get('rating',[RatingController::class, 'index'])->name('rating.index');
 Route::post('rating/approved',[RatingController::class, 'ApproveRating'])->name('rating.approve');
 Route::get('rating/search',[RatingController::class, 'Search'])->name('rating.search');
@@ -118,7 +122,7 @@ Route::get('rating/search',[RatingController::class, 'Search'])->name('rating.se
 //End:: Admin Product Rating Routes
 
 //Begin:: Admin Static Page Routes
-Route::prefix('admin')->middleware('admin')->group(function(){
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
 Route::get('page/search',[StaticPageController::class,'Search'])->name('static.page.search');
 Route::delete('page/delete',[StaticPageController::class, 'Delete'])->name('page.delete');
 Route::resource('page',StaticPageController::class); 
@@ -126,7 +130,7 @@ Route::resource('page',StaticPageController::class);
 //End :: Admin Static Page Routes
 
 //Begin::Admin Change Password Routes
-Route::prefix('admin')->middleware('admin')->group(function(){
+Route::prefix('admin')->middleware(['admin_page'])->group(function(){
 Route::get('change-password',[ChangePasswordController::class,'AdminChangePassword'])->name('admin.change.password.page');
 
 Route::post('change-password/success',[ChangePasswordController::class,'ChangePassword'])->name('admin.change.password');
@@ -137,7 +141,7 @@ Route::post('change-password/success',[ChangePasswordController::class,'ChangePa
 
 // Begin:: Frontend Routes
 
-//Begin::Homepage Route
+// Begin::Homepage Route
 
 Route::get('/',[HomeController::class,'index'])->name('home.page');
 
@@ -145,7 +149,7 @@ Route::get('/',[HomeController::class,'index'])->name('home.page');
 
 //Begin :: Product Filter Like category/subcategory/price/sort Routes
 
-Route::get('/shop/search',[ShopController::class,'Search'])->name('search.product.front');
+Route::get('shop/search',[ShopController::class,'Search'])->name('search.product.front');
 
 Route::get('shop/{cat_slug?}/{sub_slug?}',[ShopController::class,'index'])->name('shop.page');
 
@@ -159,13 +163,14 @@ Route::resource('cart',CartController::class);
 
 // Begin:: Frontend User Account Routes
 
-Route::prefix('user')->group(function(){
+Route::prefix('user')->middleware('user_login')->group(function(){
 Route::get('login',[UserAccountController::class,'UserLoginPage'])->name('user.login.page');
 Route::post('login-success',[UserAccountController::class,'LoginUser'])->name('user.login');
 Route::get('register',[UserAccountController::class,'UserRegister'])->name('user.register.page');
 Route::post('register-success',[UserAccountController::class, 'RegisterUser'])->name('registered.user');
-Route::post('logout',[UserAccountController::class, 'LogoutUser'])->name('user.logout.page')->middleware('user');
 });
+
+Route::post('user/logout',[UserAccountController::class, 'LogoutUser'])->name('user.logout.page')->middleware('user');
 
 // End:: Frontend User Account Routes
 

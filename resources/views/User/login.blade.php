@@ -18,12 +18,11 @@ OnlineShop | User Login
 <div class="row px-xl-5 d-flex justify-content-center">
 <div class="col-9 col-lg-5 bg-light shadow p-4">
 <div>
-@if(session('login_failed'))
+@if(session('error'))
 <div class="alert alert-danger alert-dismissible fade show p-3" role="alert">
-<span><strong>{{ session('login_failed')}}</strong>
+<span><strong>{{ session('error')}}</strong>
 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </span>
-  
 </div>    
 @endif
 <h4 class="modal-title mb-3 text-center">Sign In to OnlineShop</h4>

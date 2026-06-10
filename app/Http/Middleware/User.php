@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-class ValidUser
+class User
 {
     /**
      * Handle an incoming request.
@@ -18,11 +18,9 @@ class ValidUser
     {
         if(Auth::check() && Auth::user()->role === 'customer')
         {
-            return $next($request);
+            return redirect()->intended('/');
         }
-
-        Auth::logout();
-
-        return redirect()->guest(route('user.login.page'));
+        
+        return $next($request);
     }
 }

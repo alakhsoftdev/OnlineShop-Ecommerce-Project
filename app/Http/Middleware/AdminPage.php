@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
-class AdminUser
+class AdminPage
 {
     /**
      * Handle an incoming request.
@@ -16,13 +16,11 @@ class AdminUser
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(Auth::check() && Auth::user()->role === 'admin')
+        if(Auth::guard('admin')->check() && Auth::guard('admin')->user()->role === 'admin')
         {
             return $next($request);
         }
-        
-        Auth::logout();
 
-        return redirect()->route('admin.login.page')->with('error','Session Expired');   
+        return redirect()->route('admin.login.page');
     }
 }

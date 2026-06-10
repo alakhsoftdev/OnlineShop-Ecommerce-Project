@@ -23,35 +23,12 @@
     </li>
     <!--end::Fullscreen Toggle-->
     <!--begin::User Menu Dropdown-->
-    <li class="nav-item dropdown user-menu">
-    <a class="btn btn-outline-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    @if(Auth::check())
-    <span class="d-none d-md-inline">{{ Auth::user()->name }}</span>
-    @endif
-    </a>
-    <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-        <!--begin::User Image-->
-        <li class="user-header">
-            <i class="fa fa-user fs-2"></i>
-            @if(Auth::check())
-            <p>
-            {{ Auth::user()->name }}
-            <small>Member since :: {{ Auth::user()->created_at }}</small>
-            </p>
-            @endif
-        </li>
-        <!--end::User Image-->
-        <!--begin::Menu Footer-->
-        <li class="p-3 d-flex justify-content-between">
-            <a href="#" class="btn btn-primary">Profile</a>
-            <form action="{{ route('admin.logout') }}" method="POST" autocomplete="off">
-                @csrf
-                <button type="submit" class="btn btn-danger logout_btn">Sign out</button>
-            </form>
-        </li>
-        <!--end::Menu Footer-->
-        </ul>
-    </li>
+    <div class="py-1">
+    <form action="{{ route('admin.logout') }}" method="post" autocomplete="off">
+        @csrf
+        <button class="btn btn-sm btn-outline-danger text-light">Logout</button>
+    </form>
+    </div>
     <!--end::User Menu Dropdown-->
     </ul>
     <!--end::End Navbar Links-->

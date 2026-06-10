@@ -13,12 +13,7 @@ use Illuminate\Support\Facades\Auth;
 class AuthController extends Controller
 {
     public function Admin_LoginPage()
-    {
-        if(Auth::check() && Auth::user()->role === 'admin')
-        {
-            return redirect()->route('admin.dashboard.page');
-        }
-    
+    {   
         return view('admin.auth.login');
     }
 
@@ -26,22 +21,25 @@ class AuthController extends Controller
     {
         $credentials=$request->validated();
 
-        if(Auth::attempt($credentials))
+        if(Auth::guard('admin')->attempt($credentials)) 
         {
-            $request->session()->regenerate();
+            if(Auth::guard('admin')->user()->role ==='admin')
+            {
+                $request->session()->regenerate();
+                return redirect()->route('admin.dashboard.page');
+            }
 
-            return redirect()->route('admin.dashboard.page');
-        }
-        
-        $request->session()->flash('error','Acssess Denied');
-        
-        return back()
-        ->withErrors(['email'=>'Email or Password is invalid'])
-        ->withInput();
-    }
+            return back()->with('error','Access Denied');
+        }    
+
+        Auth::guard('admin')->logout();
+
+        return back()->with('error','Email/Password is invalid please retry')->withInput();
+    }    
 
     public function DashboardPage()
     {
+        
         $total_order=Order::where('status','!=','Cancelled')->count();
 
         $total_product=Product::count();
@@ -59,13 +57,13 @@ class AuthController extends Controller
         return view('admin.dashboard',compact('total_order','total_user','total_product','total_sale','current_month','last_month','days'));
     }
 
-    public function LogoutPage(Request $reqeust)
+    public function LogoutPage(Request $request)
     {
-        $reqeust->session()->invalidate();
+        Auth::guard('admin')->logout();
 
-        $reqeust->session()->regenerateToken();
+        $request->session()->invalidate();
 
-        Auth::logout();
+        $request->session()->regenerateToken();     
 
         return redirect()->route('admin.login.page');
     }
